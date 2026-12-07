@@ -1,4 +1,5 @@
-﻿using TaleWorlds.Engine;
+﻿using AllHeroesAreVisibleInBattle.Api;
+using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
@@ -24,6 +25,9 @@ internal sealed class HeroNameLabelItemVM : ViewModel
     internal void UpdatePosition(Camera camera)
     {
         if (!Agent.IsActive()) { IsVisible = false; return; }
+
+        // Another mod shows this hero's name itself (Nemesis: the speaking lord). The outline stays.
+        if (NameLabels.IsHidden(Agent)) { IsVisible = false; return; }
 
         Vec3 pos = Agent.Position;
         pos.z = Agent.GetEyeGlobalPosition().z + (Agent.HasMount ? 0.8f : 0.6f);

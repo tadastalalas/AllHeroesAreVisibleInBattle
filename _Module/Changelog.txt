@@ -1,3 +1,7 @@
+AHAVIB v1.5.7.1 :
+
+- Works with Nemesis: while a lord is speaking, only Nemesis shows his name; his outline stays.
+
 AHAVIB v1.5.7.0 :
 
 - Updated for game version 1.5.7. One download now supports game versions 1.5.7 and older 1.4.8, 1.4.7.
