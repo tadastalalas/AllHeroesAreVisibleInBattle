@@ -1,6 +1,13 @@
+AHAVIB v1.5.7.2 :
+
+- Fixed: the general of the army you fight in was never outlined in cyan, only an allied team's general was, so another lord looked like your army's general. Now the general of your team and of every allied team is outlined in cyan.
+- Changed: every formation captain is now outlined in blue, lords and your companions included (a general stays cyan). Before, lords and companions who led a formation kept their yellow or green outline.
+- Changed: captains appointed during a battle (for example by Battle Boosts) and the new captain after one falls are outlined at once, not up to 20 seconds later.
+
 AHAVIB v1.5.7.1 :
 
 - Works with Nemesis: while a lord is speaking, only Nemesis shows his name; his outline stays.
+- Now requires Harmony. Without it the mod could fail to load.
 
 AHAVIB v1.5.7.0 :
 

@@ -13,7 +13,7 @@ using AllHeroesAreVisibleInBattle.UI;
 
 namespace AllHeroesAreVisibleInBattle.Missions;
 
-// AHAVIB-FEATURE: Outlines heroes in role colours and shows names while the highlight key is held/toggled | gate: setting:HighlightMode, KeyboardKey, ControllerKey, HighlightDistance, ShowNames
+// AHAVIB-FEATURE: Outlines heroes in role colours (generals, then formation captains, before companions and friendly lords) and shows names while the highlight key is held/toggled | gate: setting:HighlightMode, KeyboardKey, ControllerKey, HighlightDistance, ShowNames
 [DefaultView]
 public class AllHeroesAreVisibleInBattleMissionView : MissionView
 {
@@ -124,11 +124,12 @@ public class AllHeroesAreVisibleInBattleMissionView : MissionView
         if (logic != null)
         {
             Vec3? origin = GetHighlightOrigin();
+            // First list wins: the role (general, captain) before who the hero is (companion, friendly lord).
+            CollectAgents(logic.MissionArmyGeneralAgents, GeneralColor, origin, distanceSquared);
+            CollectAgents(logic.MissionFormationCaptainAgents, CaptainColor, origin, distanceSquared);
             CollectAgents(logic.MissionCompanionAgents, CompanionColor, origin, distanceSquared);
             CollectAgents(logic.MissionFriendlyLordAgents, FriendlyLordColor, origin, distanceSquared);
             CollectAgents(logic.MissionEnemyLordAgents, EnemyLordColor, origin, distanceSquared);
-            CollectAgents(logic.MissionFormationCaptainAgents, CaptainColor, origin, distanceSquared);
-            CollectAgent(logic.MissionArmyGeneralAgent, GeneralColor, origin, distanceSquared);
         }
 
         for (int i = _contouredAgents.Count - 1; i >= 0; i--)

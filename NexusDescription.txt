@@ -1,16 +1,21 @@
 [center][size=4]Hold [color=#f1c232]Left Alt[/color] to [color=#93c47d]outline every hero[/color] in battle and see their [color=#93c47d]names[/color].[/size]
 [size=3]Player clan members and companions in [color=#00d91a]Green[/color]. Friendly heroes in [color=#ffff00]Yellow[/color]. Enemy heroes in [color=#ff0000]Red[/color].
-Friendly formation captains in [color=#3366ff]Blue[/color]. Friendly army general in [color=#00ffff]Cyan[/color].[/size]
+Friendly formation captains in [color=#3366ff]Blue[/color], lords and companions too. Friendly generals - your army's and every allied team's - in [color=#00ffff]Cyan[/color].[/size]
 [i][color=#93c47d]This feature comes from the [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url][color=#93c47d] mod - [/color][url=https://www.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url][color=#93c47d] allowed me to use a snippet of its code.[/color][/i]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/size][/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8.[/size][/color]
 
 [img]https://i.ibb.co/Fk566BTJ/Nexus-Description-Image.jpg[/img]
 
 [img]https://i.ibb.co/Kz7dS537/Nexus-Description-Image2.jpg[/img][/center]
 
+[color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
+[color=#ffd966]Fixed: the general of the army you fight in was never outlined - now your army's general and every allied team's general are Cyan.[/color]
+[color=#93c47d]Changed: every formation captain is Blue, lords and your companions included.[/color]
+[color=#ffd966]Changed: captains appointed during a battle, for example by Battle Boosts, are outlined at once.[/color]
+
 [color=#ffff00][size=4]Features[/size][/color]
-[color=#ffd966]Outlines heroes in campaign battles in the colour of their role: your clan and companions, friendly heroes, enemy heroes, friendly formation captains and the friendly army general.[/color]
+[color=#ffd966]Outlines heroes in campaign battles in the colour of their role: friendly generals and formation captains first, then your clan and companions, friendly heroes and enemy heroes.[/color]
 [color=#93c47d]Hold mode (outlines only while the key is held) or Toggle mode (press once to turn on, again to turn off).[/color]
 [color=#ffd966]A keyboard / mouse key and a controller button. Both work at the same time.[/color]
 [color=#93c47d]Hero names above their heads, in the same colour as the outline.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
@@ -35,23 +40,25 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#6fa8dc]Updating:[/color] the old [color=#ffd966]Config.xml[/color] is replaced by [color=#ffd966]ModConfiguration.xml[/color] - set your values again there.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color], [color=#93c47d]1.4.7[/color] in the same download. The mod picks the right files for your game by itself.
+[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color] in the same download. The mod picks the right files for your game by itself.
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
 Can be added/removed [color=#93c47d]anytime[/color].
 Does [color=#93c47d]not add data[/color] to save game files.
 [color=#93c47d]No Harmony patches[/color], uses only mission events.
-Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/4633]Immersive Battlefields[/url] - its formation captains are outlined in [color=#3366ff]Blue[/color].
+Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/12218]Battle Boosts[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/4633]Immersive Battlefields[/url] - every captain Battle Boosts appoints, Immersive Battlefields' picks included, is outlined in [color=#3366ff]Blue[/color].
+Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3242]Serve as Soldier[/url] - the general of the army you serve in is outlined in [color=#00ffff]Cyan[/color].
 Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url] - a speaking lord's name is shown only once.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
+[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
 [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
 
 [color=#ffff00][size=4]Installation[/size][/color]
 Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
 Advisable to use [color=#ffd966]7zip[/color] to extract archive.
 Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
-Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) must be above it.
+Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) must be above it.
 
 [color=#ffff00][size=4]Found a problem?[/size][/color]
 Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]

@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using SandBox.Tournaments.MissionLogics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.TournamentGames;
@@ -10,7 +8,7 @@ using TaleWorlds.MountAndBlade;
 
 namespace AllHeroesAreVisibleInBattle.Missions;
 
-// AHAVIB-FEATURE: Finds companions, friendly lords, enemy lords, formation captains and the army general in campaign battles | gate: always
+// AHAVIB-FEATURE: Finds companions, friendly lords, enemy lords, the game's real formation captains and the general of every friendly team in campaign battles | gate: always
 internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
 {
     public static AllHeroesAreVisibleInBattleMissionLogic? Instance { get; set; }
@@ -19,7 +17,7 @@ internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
     public readonly List<Agent> MissionFriendlyLordAgents;
     public readonly List<Agent> MissionEnemyLordAgents;
     public readonly List<Agent> MissionFormationCaptainAgents;
-    public Agent? MissionArmyGeneralAgent;
+    public readonly List<Agent> MissionArmyGeneralAgents;
     private readonly TournamentBehavior? _tournamentBehavior;
     private readonly TournamentMatch? _currentMatch;
 
@@ -30,7 +28,7 @@ internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
         MissionCompanionAgents = new List<Agent>();
         MissionEnemyLordAgents = new List<Agent>();
         MissionFormationCaptainAgents = new List<Agent>();
-        MissionArmyGeneralAgent = null;
+        MissionArmyGeneralAgents = new List<Agent>();
         _tournamentBehavior = null;
         _currentMatch = null;
     }
@@ -56,12 +54,28 @@ internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
         MissionCompanionAgents.Clear();
         MissionFriendlyLordAgents.Clear();
         MissionFormationCaptainAgents.Clear();
-        MissionArmyGeneralAgent = null;
+        MissionArmyGeneralAgents.Clear();
     }
 
     private const float RescanInterval = 20f;
     private float _rescanTimer;
     private bool _firstScanFlag = true;
+
+    // AfterStart, not OnBehaviorInitialize: Mission.AfterStart initializes the behaviors before the submodules add theirs (this one).
+    public override void AfterStart()
+    {
+        base.AfterStart();
+        Mission.FormationCaptainChanged += OnFormationCaptainChanged;
+    }
+
+    protected override void OnEndMission()
+    {
+        Mission.FormationCaptainChanged -= OnFormationCaptainChanged;
+        base.OnEndMission();
+    }
+
+    // Captains change during a battle (Battle Boosts appoints them, a captain falls): rescan on the next tick, not after 20 s.
+    private void OnFormationCaptainChanged(Formation formation) => _rescanTimer = RescanInterval;
     
     public override void OnMissionModeChange(MissionMode oldMissionMode, bool atStart)
     {
@@ -225,125 +239,37 @@ internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
         if (Mission.Current == null)
             return;
 
-        this.MissionFormationCaptainAgents.Clear();
+        MissionFormationCaptainAgents.Clear();
+        MissionArmyGeneralAgents.Clear();
 
-        // Try to get IB_Core's captain lists via reflection (ImmersiveBattlefields mod)
-        // IB_CaptainList[0] = PlayerTeam, [1] = EnemyTeam, [2] = PlayerAllyTeam
-        List<Agent>[]? ibCaptainList = null;
-
-        foreach (MissionLogic logic in Mission.Current.MissionLogics)
-        {
-            if (logic.GetType().Name != "IB_Core")
-                continue;
-            
-            FieldInfo? field = logic.GetType().GetField("IB_CaptainList",BindingFlags.NonPublic | BindingFlags.Instance);
-
-            if (field != null)
-                ibCaptainList = field.GetValue(logic) as List<Agent>[];
-
-            break;
-        }
-
-        List<Team> teamsToScan = new List<Team>();
-
-        if (Mission.Current.PlayerTeam != null)
-            teamsToScan.Add(Mission.Current.PlayerTeam);
-
-        if (Mission.Current.PlayerAllyTeam != null)
-            teamsToScan.Add(Mission.Current.PlayerAllyTeam);
-
-        if (ibCaptainList != null)
-        {
-            // The list index is not a reliable team indicator, team membership is resolved per agent instead
-            for (int i = 0; i < ibCaptainList.Length; i++)
-            {
-                List<Agent> captains = ibCaptainList[i];
-
-                if (captains == null)
-                    continue;
-
-                for (int j = 0; j < captains.Count; j++)
-                {
-                    Agent captain = captains[j];
-
-                    if (captain != null && captain.IsHero)
-                        TryAddFormationCaptain(captain);
-                }
-            }
-
-            // IB gave nothing for a formation — fall back to its real Formation.Captain (e.g. assigned by BattleBoosts)
-            foreach (Team team in teamsToScan)
-            {
-                foreach (Formation formation in team.FormationsIncludingEmpty)
-                {
-                    if (formation.CountOfUnits == 0)
-                        continue;
-
-                    Agent? captain = formation.Captain;
-
-                    if (captain != null && !this.MissionFormationCaptainAgents.Contains(captain))
-                        TryAddFormationCaptain(captain);
-                }
-            }
-        }
-        else
-        {
-            // ImmersiveBattlefields not present — fall back to scanning formations for hero agents
-            foreach (Team team in teamsToScan)
-            {
-                foreach (Formation formation in team.FormationsIncludingEmpty)
-                {
-                    if (formation.CountOfUnits == 0)
-                        continue;
-
-                    Agent? captain = formation.Captain;
-
-                    if (captain == null || !captain.IsActive())
-                        captain = formation.GetUnitsWithoutDetachedOnes()
-                            .FirstOrDefault(a => a is { IsHero: true } && a.IsActive());
-
-                    TryAddFormationCaptain(captain);
-                }
-            }
-        }
-
-        // Army general — only if not the player and not hostile to the player
-        if (Mission.Current.PlayerAllyTeam != null)
-        {
-            Agent general = Mission.Current.PlayerAllyTeam.GeneralAgent;
-
-            if (general != null && general != Agent.Main && general.IsActive() && IsFriendlyToPlayer(general))
-            {
-                this.MissionFriendlyLordAgents.Remove(general);
-                this.MissionArmyGeneralAgent = general;
-            }
-            else
-                this.MissionArmyGeneralAgent = null;
-        }
+        // Every friendly team: parties outside the player's army (allies) fight in a team of their own, with their own general.
+        AddFriendlyTeamRoles(Mission.Current.PlayerTeam);
+        AddFriendlyTeamRoles(Mission.Current.PlayerAllyTeam);
     }
 
-    private void TryAddFormationCaptain(Agent? captain)
+    // The team's general and the game's real formation captains (Formation.Captain): heroes or troops, set by the game, by order of
+    // battle or by other mods (Battle Boosts adopts Immersive Battlefields' picks). Never the player. The view's colour order decides
+    // when an agent is in several lists.
+    private void AddFriendlyTeamRoles(Team? team)
     {
-        if (captain == null || captain == Agent.Main || !captain.IsActive())
+        if (team == null)
             return;
 
-        // Hostiles must never get the captain colour, they belong in the enemy list
-        if (!IsFriendlyToPlayer(captain))
+        Agent? general = team.GeneralAgent;
+        if (general != null && general != Agent.Main && general.IsActive() && IsFriendlyToPlayer(general) && !MissionArmyGeneralAgents.Contains(general))
+            MissionArmyGeneralAgents.Add(general);
+
+        MBList<Formation> formations = team.FormationsIncludingEmpty;
+        for (int i = 0; i < formations.Count; i++)
         {
-            if (IsEnemyOfPlayer(captain) && Helpers.GetAgentHero(captain) != null && !this.MissionEnemyLordAgents.Contains(captain))
-                this.MissionEnemyLordAgents.Add(captain);
+            Formation formation = formations[i];
+            if (formation.CountOfUnits == 0)
+                continue;
 
-            return;
+            Agent? captain = formation.Captain;
+            if (captain != null && captain != Agent.Main && captain.IsActive() && IsFriendlyToPlayer(captain) && !MissionFormationCaptainAgents.Contains(captain))
+                MissionFormationCaptainAgents.Add(captain);
         }
-
-        if (this.MissionCompanionAgents.Contains(captain))
-            return;
-
-        if (this.MissionFriendlyLordAgents.Contains(captain))
-            return;
-
-        if (!this.MissionFormationCaptainAgents.Contains(captain))
-            this.MissionFormationCaptainAgents.Add(captain);
     }
 
     private static bool IsFriendlyToPlayer(Agent agent)
@@ -353,14 +279,6 @@ internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
 
         // Team.Invalid (hideout boss duel bystanders) has no MBTeam.Mission, IsFriendOf/IsEnemyOf would NRE on it
         return playerTeam is { IsValid: true } && agentTeam is { IsValid: true } && agentTeam.IsFriendOf(playerTeam);
-    }
-
-    private static bool IsEnemyOfPlayer(Agent agent)
-    {
-        Team? playerTeam = Mission.Current?.PlayerTeam;
-        Team? agentTeam = agent.Team;
-
-        return playerTeam is { IsValid: true } && agentTeam is { IsValid: true } && agentTeam.IsEnemyOf(playerTeam);
     }
 
     public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow killingBlow)
@@ -401,7 +319,13 @@ internal class AllHeroesAreVisibleInBattleMissionLogic : MissionLogic
             }
         }
 
-        if (this.MissionArmyGeneralAgent == affectedAgent)
-            this.MissionArmyGeneralAgent = null;
+        for (int g = 0; g < MissionArmyGeneralAgents.Count; g++)
+        {
+            if (MissionArmyGeneralAgents[g] == affectedAgent)
+            {
+                MissionArmyGeneralAgents.RemoveAt(g);
+                break;
+            }
+        }
     }
 }
