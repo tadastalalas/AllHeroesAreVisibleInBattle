@@ -1,3 +1,8 @@
+AHAVIB v1.5.7.3 :
+
+- This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
+- Harmony is no longer needed.
+
 AHAVIB v1.5.7.2 :
 
 - Fixed: the general of the army you fight in was never outlined in cyan, only an allied team's general was, so another lord looked like your army's general. Now the general of your team and of every allied team is outlined in cyan.
