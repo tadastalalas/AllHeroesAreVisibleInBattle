@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -15,85 +13,49 @@ namespace AllHeroesAreVisibleInBattle.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
     // The xml stores names; they are parsed once per Reload. In MCM mode they hold the defaults (fallback values).
     private static HighlightModeType _xmlHighlightMode;
     private static InputKey _xmlKeyboardKey;
     private static InputKey _xmlControllerKey;
 
-    internal static HighlightModeType HighlightMode => _useMcm ? McmHighlightMode() : _xmlHighlightMode;
+    internal static HighlightModeType HighlightMode => _mcm != null ? _mcm.HighlightMode() ?? _xmlHighlightMode : _xmlHighlightMode;
 
-    internal static InputKey KeyboardKey => _useMcm ? McmKeyboardKey() : _xmlKeyboardKey;
+    internal static InputKey KeyboardKey => _mcm != null ? _mcm.KeyboardKey() ?? _xmlKeyboardKey : _xmlKeyboardKey;
 
-    internal static InputKey ControllerKey => _useMcm ? McmControllerKey() : _xmlControllerKey;
+    internal static InputKey ControllerKey => _mcm != null ? _mcm.ControllerKey() ?? _xmlControllerKey : _xmlControllerKey;
 
-    internal static int HighlightDistance => _useMcm ? McmHighlightDistance() : _xml.General.HighlightDistance;
+    internal static int HighlightDistance => _mcm != null ? _mcm.HighlightDistance() : _xml.General.HighlightDistance;
 
-    internal static bool ShowNames => _useMcm ? McmShowNames() : _xml.General.ShowNames;
+    internal static bool ShowNames => _mcm != null ? _mcm.ShowNames() : _xml.General.ShowNames;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every game start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
-                _useMcm = true;
+            if (mcm.HasSettings())
+                _mcm = mcm;
             else
                 AhavibLog.Warn("MCM is loaded but returned no settings for this mod. Using " + ModInfo.ConfigurationFileName + " instead.");
         }
 
-        if (!_useMcm)
+        if (_mcm == null)
             _xml = LoadFromFile();
 
         ParseXmlNames();
-        AhavibLog.Debug("Settings read from " + (_useMcm ? "MCM" : ModInfo.ConfigurationFileName) + ".");
+        AhavibLog.Debug("Settings read from " + (_mcm != null ? "MCM" : ModInfo.ConfigurationFileName) + ".");
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static HighlightModeType McmHighlightMode() => MCMSettings.Instance?.HighlightMode?.SelectedValue?.Mode ?? _xmlHighlightMode;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static InputKey McmKeyboardKey() => MCMSettings.Instance?.KeyboardKey?.SelectedValue?.Key ?? _xmlKeyboardKey;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static InputKey McmControllerKey() => MCMSettings.Instance?.ControllerKey?.SelectedValue?.Key ?? _xmlControllerKey;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmHighlightDistance() => MCMSettings.Instance?.HighlightDistance ?? ModConfiguration.HighlightDistanceDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowNames() => MCMSettings.Instance?.ShowNames ?? ModConfiguration.ShowNamesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     // Unknown names fall back to the default in memory only; the file keeps what the player typed.
     private static void ParseXmlNames()

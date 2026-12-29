@@ -1,12 +1,13 @@
 using AllHeroesAreVisibleInBattle.Core;
+using AllHeroesAreVisibleInBattle.Data;
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 using MCM.Common;
 
-namespace AllHeroesAreVisibleInBattle.Data;
+namespace AllHeroesAreVisibleInBattle.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into AllHeroesAreVisibleInBattle.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {
     // Released Id: changing it resets every player's saved settings.
