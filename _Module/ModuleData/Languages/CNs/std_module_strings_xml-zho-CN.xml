@@ -4,23 +4,23 @@
 		<tag language="简体中文" />
 	</tags>
 	<strings>
-		<string id="AHAVIB_XGHAHVA" text="战场上所有英雄均可见" />
+		<string id="AHAVIB_XGHAHVA" text="战场上所有英雄皆可见" />
 		<string id="AHAVIB_qhfqjNf" text="常规" />
 		<string id="AHAVIB_IGpDb3w" text="高亮模式" />
 		<string id="AHAVIB_mpbOfUj" text="按住：仅在按住按键时高亮。切换：按一次开启，再按一次关闭。" />
 		<string id="AHAVIB_MD2uxJv" text="按住" />
 		<string id="AHAVIB_rXGdKCl" text="切换" />
 		<string id="AHAVIB_9U5WAxT" text="键盘按键" />
-		<string id="AHAVIB_TRmYzya" text="触发高亮的键盘/鼠标按键。可与手柄按键同时使用。" />
-		<string id="AHAVIB_Z0Sthax" text="手柄按键" />
-		<string id="AHAVIB_Hr08eFW" text="触发高亮的手柄按键。默认为“无”，以避免与原版战斗按键冲突。" />
+		<string id="AHAVIB_TRmYzya" text="触发高亮的键盘/鼠标按键。可与控制器按键同时使用。" />
+		<string id="AHAVIB_Z0Sthax" text="控制器按键" />
+		<string id="AHAVIB_Hr08eFW" text="触发高亮的控制器按键。默认为“无”，以避免与原版战斗按键冲突。" />
 		<string id="AHAVIB_G8b0Yhl" text="高亮距离" />
 		<string id="AHAVIB_pXZG4OQ" text="距离镜头超过此值的英雄不会显示轮廓。默认 30。" />
 		<string id="AHAVIB_M8hnjkJ" text="显示名字" />
 		<string id="AHAVIB_DBOWj8p" text="高亮时在英雄头顶显示其名字，颜色与轮廓相同。" />
-		<string id="AHAVIB_4Mz1FTK" text="技术设定" />
-		<string id="AHAVIB_Eusi1Fl" text="除错日志" />
-		<string id="AHAVIB_qG1M3vg" text="除错日志（仅限英文）。[ 预设：停用 ]" />
+		<string id="AHAVIB_4Mz1FTK" text="技术设置" />
+		<string id="AHAVIB_Eusi1Fl" text="调试日志" />
+		<string id="AHAVIB_qG1M3vg" text="调试日志（仅限英文）。[ 默认：禁用 ]" />
 		<string id="AHAVIB_By7fwJl" text="无" />
 		<string id="AHAVIB_TaVU9w0" text="左 Alt" />
 		<string id="AHAVIB_KjnHnX8" text="右 Alt" />
@@ -40,7 +40,7 @@
 		<string id="AHAVIB_QyyVpW6" text="右扳机键 (RT)" />
 		<string id="AHAVIB_K8jcDhg" text="按下左摇杆 (L3)" />
 		<string id="AHAVIB_pWE4Cv4" text="按下右摇杆 (R3)" />
-		<string id="AHAVIB_fjBAPdL" text="视图 / 返回" />
+		<string id="AHAVIB_fjBAPdL" text="检视 / 返回" />
 		<string id="AHAVIB_d5tuuHv" text="菜单 / 开始" />
 		<string id="AHAVIB_kJfinXP" text="方向键上" />
 		<string id="AHAVIB_YRWSWqS" text="方向键下" />

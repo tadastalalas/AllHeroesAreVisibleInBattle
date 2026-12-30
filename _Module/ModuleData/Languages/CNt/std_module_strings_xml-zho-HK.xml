@@ -11,9 +11,9 @@
 		<string id="AHAVIB_MD2uxJv" text="按住" />
 		<string id="AHAVIB_rXGdKCl" text="切換" />
 		<string id="AHAVIB_9U5WAxT" text="鍵盤按鍵" />
-		<string id="AHAVIB_TRmYzya" text="觸發高亮的鍵盤/滑鼠按鍵。可與手把按鍵同時使用。" />
-		<string id="AHAVIB_Z0Sthax" text="手把按鍵" />
-		<string id="AHAVIB_Hr08eFW" text="觸發高亮的手把按鍵。預設為「無」，以避免與原版戰鬥按鍵衝突。" />
+		<string id="AHAVIB_TRmYzya" text="觸發高亮的鍵盤/滑鼠按鍵。可與控制器按鍵同時使用。" />
+		<string id="AHAVIB_Z0Sthax" text="控制器按鍵" />
+		<string id="AHAVIB_Hr08eFW" text="觸發高亮的控制器按鍵。預設為「無」，以避免與原版戰鬥按鍵衝突。" />
 		<string id="AHAVIB_G8b0Yhl" text="高亮距離" />
 		<string id="AHAVIB_pXZG4OQ" text="距離鏡頭超過此值的英雄不會顯示輪廓。預設 30。" />
 		<string id="AHAVIB_M8hnjkJ" text="顯示名字" />
@@ -28,9 +28,9 @@
 		<string id="AHAVIB_9HQF37j" text="右 Ctrl" />
 		<string id="AHAVIB_Pr5t93m" text="左 Shift" />
 		<string id="AHAVIB_2vBNAO3" text="右 Shift" />
-		<string id="AHAVIB_GSOIStK" text="大寫鎖定鍵" />
+		<string id="AHAVIB_GSOIStK" text="Caps Lock 鍵" />
 		<string id="AHAVIB_uuLi3dv" text="波浪鍵 (~)" />
-		<string id="AHAVIB_SlH069C" text="空白鍵" />
+		<string id="AHAVIB_SlH069C" text="空格鍵" />
 		<string id="AHAVIB_Dbw36Du" text="滑鼠中鍵" />
 		<string id="AHAVIB_harmWn3" text="滑鼠按鍵 4" />
 		<string id="AHAVIB_o7wElX9" text="滑鼠按鍵 5" />
